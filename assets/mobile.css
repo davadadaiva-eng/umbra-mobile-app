@@ -1,0 +1,147 @@
+/* Umbra Mobile — true phone-ratio app.
+   /mobile/ is ALWAYS a phone (390x844 ratio), even on desktop.
+   Desktop IDs/views/JS untouched — only phone chrome here. */
+html {
+  background: #0b1220 !important;
+}
+.mobile-app {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  /* Phone column: always centered, phone ratio */
+  max-width: 430px !important;
+  margin: 0 auto !important;
+  flex-direction: column !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  overflow: hidden !important;
+  background: #f8f9ff;
+  position: relative !important;
+  box-shadow: 0 0 0 1px rgba(226,232,240,.9), 0 30px 80px rgba(0,0,0,.5);
+  border-left: 1px solid rgba(226,232,240,.9);
+  border-right: 1px solid rgba(226,232,240,.9);
+}
+#mobile-topbar, #mobile-tabbar { display: none; }
+/* Tailwind fallback — Vite CSS files are JS wrappers, so define critical utilities here */
+.hidden { display: none !important; }
+.flex { display: flex !important; }
+.flex-col { flex-direction: column !important; }
+.flex-1 { flex: 1 1 0% !important; }
+.items-center { align-items: center !important; }
+.justify-center { justify-content: center !important; }
+.justify-between { justify-content: space-between !important; }
+.overflow-hidden { overflow: hidden !important; }
+.overflow-y-auto { overflow-y: auto !important; }
+.relative { position: relative !important; }
+
+/* Phone chrome — always on for /mobile/, not gated behind media query */
+.mobile-app {
+  padding-top: env(safe-area-inset-top) !important;
+}
+#mobile-topbar {
+  display: flex !important;
+  order: -1 !important;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 12px;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(226,232,240,.9);
+  flex-shrink: 0;
+  z-index: 40;
+  width: 100%;
+}
+#mobile-menu-btn {
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 17px;
+  line-height: 1;
+}
+#mobile-brand {
+  display: flex; align-items: center; gap: 7px;
+  font-weight: 700; font-size: 14px; color: #0b1c30;
+}
+#mobile-brand img { width: 22px; height: 22px; }
+#mobile-view-title {
+  margin-left: auto;
+  font-size: 10px; font-weight: 800;
+  letter-spacing: .12em; color: #94a3b8;
+}
+/* Sidebar becomes a drawer constrained to the phone column */
+.mobile-app #workspace-sidebar {
+  position: absolute !important;
+  left: 0 !important; top: 0; bottom: 0;
+  width: min(84vw, 300px) !important;
+  max-width: 300px !important;
+  transform: translateX(-105%);
+  transition: transform .25s ease;
+  z-index: 60 !important;
+  box-shadow: 20px 0 50px rgba(15,23,42,.25);
+}
+.mobile-app #workspace-sidebar.mobile-open { transform: translateX(0); }
+/* Main takes full phone width */
+.mobile-app main {
+  width: 100% !important;
+  max-width: 430px !important;
+  height: calc(100dvh - 52px - 64px) !important;
+  overflow-y: auto !important;
+}
+.mobile-app header.h-14 { padding: 0 12px !important; }
+.mobile-app #segmented-mode-container { display: none !important; }
+.mobile-app #view-ask { padding: 16px 14px 120px !important; }
+.mobile-app #view-studio { flex-direction: column !important; overflow-y: auto !important; }
+.mobile-app #view-studio > div { width: 100% !important; border: none !important; }
+.mobile-app #view-pc { padding: 0 !important; }
+.mobile-app #view-pc .max-w-5xl { max-width: 100% !important; }
+.mobile-app #floating-input-dock { left: 10px !important; right: 10px !important; bottom: calc(74px + env(safe-area-inset-bottom)) !important; max-width: 410px !important; margin: 0 auto !important; }
+/* Bottom tab bar — true phone tab bar, 5 equal tabs */
+#mobile-tabbar {
+  display: flex !important;
+  height: calc(64px + env(safe-area-inset-bottom));
+  min-height: 64px;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(226,232,240,.95);
+  flex-shrink: 0;
+  z-index: 40;
+  width: 100%;
+}
+#mobile-tabbar button {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px;
+  min-height: 48px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: #64748b; font-size: 16px;
+}
+#mobile-tabbar button em { font-style: normal; font-size: 10px; font-weight: 600; }
+#mobile-tabbar button.active { color: #059669; background: #ecfdf5; }
+/* Kill horizontal overflow (760px ambient glows) */
+html, body { overflow-x: hidden !important; }
+.mobile-onboarding { overflow-x: hidden !important; max-width: 430px !important; margin: 0 auto !important; background: #fff; min-height: 100dvh; box-shadow: 0 0 0 1px rgba(226,232,240,.9), 0 30px 80px rgba(0,0,0,.5); }
+.mobile-onboarding .ethereal-glow-cyan,
+.mobile-onboarding .ethereal-glow-peach {
+  width: 320px !important; height: 320px !important;
+  left: auto !important; right: -110px !important;
+}
+.mobile-onboarding .ethereal-glow-cyan { top: -120px !important; }
+.mobile-onboarding .ethereal-glow-peach { top: 40px !important; }
+.mobile-onboarding header .max-w-\[1520px\],
+.mobile-onboarding main { max-width: 430px !important; }
+.mobile-onboarding main { padding: 0 16px 120px !important; }
+.mobile-onboarding #companions-grid { grid-template-columns: 1fr !important; }
+
+/* Hidden must win over .flex utilities (Tailwind order) — keep last */
+.hidden, section.hidden, div.hidden { display: none !important; }
+
+/* PWA standalone: keep touch smooth */
+@media (display-mode: standalone) {
+  #mobile-topbar { padding-top: env(safe-area-inset-top); }
+}
